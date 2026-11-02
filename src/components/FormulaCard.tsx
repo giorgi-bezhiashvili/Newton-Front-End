@@ -277,7 +277,7 @@ function ProcessEquation({ text }: { text: string }) {
         }}
       >
         {prefix && (
-          <span style={{ color: "#a0aec0", marginRight: "4px" }}>
+          <span style={{ color: "var(--text-dim)", marginRight: "4px" }}>
             {prefix.trim()}
           </span>
         )}
@@ -306,7 +306,7 @@ function ProcessEquation({ text }: { text: string }) {
         }}
       >
         {prefix && (
-          <span style={{ color: "#a0aec0", marginRight: "4px" }}>
+          <span style={{ color: "var(--text-dim)", marginRight: "4px" }}>
             {prefix.trim()}
           </span>
         )}
@@ -329,7 +329,7 @@ function ProcessEquation({ text }: { text: string }) {
       style={{ display: "inline-flex", alignItems: "center", flexWrap: "wrap" }}
     >
       {prefix && (
-        <span style={{ color: "#a0aec0", marginRight: "4px" }}>
+        <span style={{ color: "var(--text-dim)", marginRight: "4px" }}>
           {prefix.trim()}
         </span>
       )}
@@ -356,7 +356,7 @@ function FormatEquation({ text }: { text: string }) {
           <span
             style={{
               fontSize: "0.95em",
-              color: "#a0aec0",
+              color: "var(--text-dim)",
               textAlign: "center",
             }}
           >

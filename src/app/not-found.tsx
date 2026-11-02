@@ -6,8 +6,8 @@ export default function NotFound() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "#17130f",
-        color: "#f5ece0",
+        background: "var(--bg)",
+        color: "var(--text)",
         fontFamily: "'DM Serif Display', serif",
         fontSize: "1.5rem",
       }}

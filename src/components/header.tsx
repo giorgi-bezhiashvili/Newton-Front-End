@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useAuth } from "../contexts/AuthContext";
+import { ThemeToggle } from "./ThemeToggle";
 
 function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -33,15 +34,18 @@ function Header() {
         />
       </Link>
 
-      <button
-        className={`hamburger ${isOpen ? "active" : ""}`}
-        onClick={toggleMenu}
-        aria-label="Toggle Navigation"
-      >
-        <span className="bar"></span>
-        <span className="bar"></span>
-        <span className="bar"></span>
-      </button>
+      <div className="headerMobileControls">
+        <ThemeToggle className="headerThemeToggleMobile" />
+        <button
+          className={`hamburger ${isOpen ? "active" : ""}`}
+          onClick={toggleMenu}
+          aria-label="Toggle Navigation"
+        >
+          <span className="bar"></span>
+          <span className="bar"></span>
+          <span className="bar"></span>
+        </button>
+      </div>
 
       <nav className={`navMenu ${isOpen ? "open" : ""}`}>
         <ul className="navList">
@@ -60,6 +64,10 @@ function Header() {
         </ul>
 
         <ul className="navActions">
+          <li className="navThemeToggleItem">
+            <ThemeToggle className="headerThemeToggleDesktop" />
+          </li>
+
           {mounted && !isLoading && isAuthenticated && (
            <li className="navActionsItem">
       

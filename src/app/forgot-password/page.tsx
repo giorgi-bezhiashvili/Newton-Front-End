@@ -30,7 +30,7 @@ function ForgotPasswordPage() {
       <Header />
       <main className="mainContent authContent">
         <form className="authForm" onSubmit={handleSubmit}>
-          <h1 className="authTitle">პაროლის აღდგენა</h1>
+          <h1 className="authTitle">პაროლის შეცვლა</h1>
           <p className="authSubtitle">შეიყვანეთ თქვენი ელ. ფოსტა და გამოგიგზავნით აღდგენის ბმულს</p>
 
           {submitted ? (

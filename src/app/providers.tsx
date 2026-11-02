@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { AuthProvider } from "../contexts/AuthContext";
 import { SavedProvider } from "../contexts/SavedContext";
+import { ThemeProvider } from "../contexts/ThemeContext";
 import { DisablePinchZoom } from "../components/DisablePinchZoom";
 
 function ScrollToTop() {
@@ -19,12 +20,14 @@ function ScrollToTop() {
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
-    <AuthProvider>
-      <SavedProvider>
-        <ScrollToTop />
-        <DisablePinchZoom />
-        {children}
-      </SavedProvider>
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <SavedProvider>
+          <ScrollToTop />
+          <DisablePinchZoom />
+          {children}
+        </SavedProvider>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }

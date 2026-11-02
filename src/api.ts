@@ -39,9 +39,26 @@ function getCsrfToken(): string | null {
 // already logged in before this change are not signed out.
 const SESSION_HINT_KEY = "newton_has_session";
 
+// Timestamp of the last time the server issued fresh cookies. Access tokens
+// live 15 min, so after ~13 min we refresh *before* sending a request instead
+// of letting it fail with 401/403 first (that failure is what the browser
+// prints as a red "Failed to load resource" line).
+const AUTH_AT_KEY = "newton_auth_at";
+const ACCESS_REFRESH_AFTER_MS = 13 * 60 * 1000;
+
+function accessLikelyExpired(): boolean {
+  try {
+    const at = Number(localStorage.getItem(AUTH_AT_KEY));
+    return at > 0 && Date.now() - at > ACCESS_REFRESH_AFTER_MS;
+  } catch {
+    return false;
+  }
+}
+
 export function setSessionHint(): void {
   try {
     localStorage.setItem(SESSION_HINT_KEY, "1");
+    localStorage.setItem(AUTH_AT_KEY, String(Date.now()));
   } catch {
     // storage blocked — hint just won't persist
   }
@@ -50,6 +67,7 @@ export function setSessionHint(): void {
 export function clearSessionHint(): void {
   try {
     localStorage.removeItem(SESSION_HINT_KEY);
+    localStorage.removeItem(AUTH_AT_KEY);
   } catch {
     // ignore
   }
@@ -217,6 +235,14 @@ async function sendWithAuth<T>(
       method,
       body: body === undefined ? undefined : JSON.stringify(body),
     });
+
+  if (accessLikelyExpired()) {
+    try {
+      await refreshSession();
+    } catch {
+      // fall through — the normal 401/403 path below handles it
+    }
+  }
 
   let response = await send();
 

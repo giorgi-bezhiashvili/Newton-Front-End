@@ -50,6 +50,72 @@ html {
   color-scheme: dark;
 }
 
+/* Explicit Dark theme (fallback and explicit attribute) */
+:root[data-theme="dark"],
+html.dark {
+  --bg: #17130f;
+  --bg-elevated: #1f1a13;
+  --surface: #26201740;
+  --surface-solid: #262017;
+  --surface-glass: color-mix(in srgb, #262017 65%, transparent);
+  --border: #3c3223;
+  --border-bright: #4d4030;
+  --amber: #e0a458;
+  --amber-bright: #f2bc72;
+  --amber-dim: #a97b42;
+  --ember: #d97b4f;
+  --danger: #b96b62;
+  --danger-bright: #cf8177;
+  --success: #3ecf7a;
+  --success-bright: #7cf0a8;
+  --incorrect: #ef4444;
+  --incorrect-bright: #ff8484;
+  --star: #f4c95d;
+  --star-bright: #ffdb84;
+  --on-amber: #1a1408;
+  --text: #f5ece0;
+  --text-dim: #b8a98f;
+  --text-faint: #7d715d;
+  --shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 30px 60px -24px rgba(0, 0, 0, 0.7);
+  --glow: 0 0 32px -8px color-mix(in srgb, var(--amber) 55%, transparent);
+
+  color-scheme: dark;
+}
+
+/* Light theme — Warm academic alabaster & deep bronze amber */
+:root[data-theme="light"],
+html.light {
+  --bg: #fcfbf7;
+  --bg-elevated: #ffffff;
+  --surface: rgba(45, 36, 24, 0.04);
+  --surface-solid: #ffffff;
+  --surface-glass: color-mix(in srgb, #ffffff 82%, transparent);
+  --border: #e6dfd3;
+  --border-bright: #d5cbbd;
+  --amber: #b45309;
+  --amber-bright: #8f3d05;
+  --amber-dim: #d97706;
+  --ember: #c2410c;
+  --danger: #dc2626;
+  --danger-bright: #b91c1c;
+  --success: #15803d;
+  --success-bright: #166534;
+  --incorrect: #dc2626;
+  --incorrect-bright: #ef4444;
+  --star: #d97706;
+  --star-bright: #b45309;
+  --on-amber: #ffffff;
+  --text: #1f1b16;
+  --text-dim: #5f5548;
+  --text-faint: #968a78;
+  --shadow: 0 12px 32px -12px rgba(45, 35, 20, 0.08), 0 4px 6px -2px rgba(45, 35, 20, 0.03);
+  --shadow-lg: 0 24px 48px -16px rgba(45, 35, 20, 0.12), 0 8px 16px -4px rgba(45, 35, 20, 0.05);
+  --glow: 0 0 32px -6px color-mix(in srgb, var(--amber) 20%, transparent);
+
+  color-scheme: light;
+}
+
 /* Cold space-lab palette, scoped to the resource page */
 .space-page {
   --bg: #0a0e15;
@@ -76,6 +142,62 @@ html {
 
   --font-display: "Space Grotesk", sans-serif;
   --font-body: "Inter", "Segoe UI", sans-serif;
+}
+
+/* Explicit Dark space-lab palette */
+:root[data-theme="dark"] .space-page,
+html.dark .space-page {
+  --bg: #0a0e15;
+  --bg-elevated: #0f1420;
+  --surface: #141b2840;
+  --surface-solid: #141b28;
+  --surface-glass: color-mix(in srgb, #141b28 60%, transparent);
+  --border: #24304240;
+  --border-bright: #2f3f56;
+  --amber: #6fc9ea;
+  --amber-bright: #9adcf3;
+  --amber-dim: #4a8fac;
+  --ember: #8f7fe0;
+  --success: #34d399;
+  --success-bright: #7cf0c2;
+  --incorrect: #ef4b5f;
+  --incorrect-bright: #ff8a97;
+  --text: #e6edf5;
+  --text-dim: #8ea0b5;
+  --text-faint: #56637a;
+  --shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.8);
+  --shadow-lg: 0 30px 70px -24px rgba(0, 0, 0, 0.9);
+  --glow: 0 0 32px -6px color-mix(in srgb, var(--amber) 45%, transparent);
+
+  color-scheme: dark;
+}
+
+/* Cold space-lab Light theme palette */
+:root[data-theme="light"] .space-page,
+html.light .space-page {
+  --bg: #f3f6fa;
+  --bg-elevated: #ffffff;
+  --surface: rgba(15, 23, 42, 0.04);
+  --surface-solid: #ffffff;
+  --surface-glass: color-mix(in srgb, #ffffff 82%, transparent);
+  --border: #d9e2ec;
+  --border-bright: #bccada;
+  --amber: #0284c7;
+  --amber-bright: #0369a1;
+  --amber-dim: #0284c7;
+  --ember: #6366f1;
+  --success: #059669;
+  --success-bright: #047857;
+  --incorrect: #e11d48;
+  --incorrect-bright: #be123c;
+  --text: #0f172a;
+  --text-dim: #475569;
+  --text-faint: #8292a4;
+  --shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 24px 48px -16px rgba(15, 23, 42, 0.12);
+  --glow: 0 0 32px -6px color-mix(in srgb, var(--amber) 22%, transparent);
+
+  color-scheme: light;
 }
 
 /* ==========================================================================
@@ -688,6 +810,122 @@ img {
 .hamburger.active .bar:nth-child(3) {
   transform: translateY(-7px) rotate(-45deg);
 }
+
+/* ==========================================================================
+   Theme Toggle Button & Header Controls
+   ========================================================================== */
+
+.themeToggleBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--text-dim);
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  transition:
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    background 0.25s var(--ease),
+    transform 0.2s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+
+.themeToggleBtn:hover {
+  color: var(--amber-bright);
+  border-color: var(--amber-dim);
+  transform: translateY(-1px) scale(1.04);
+  box-shadow: 0 0 20px -4px var(--amber);
+}
+
+.themeToggleBtn:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.themeToggleBtn:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--amber) 40%, transparent);
+}
+
+.themeToggleBtn.hasLabel {
+  width: auto;
+  border-radius: 999px;
+  padding: 8px 16px;
+  gap: 8px;
+}
+
+.themeToggleIconWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+.themeIcon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.4) rotate(-90deg);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.25s ease,
+    color 0.2s ease;
+}
+
+.themeIconVisible {
+  transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.themeIconSun {
+  color: var(--amber-bright);
+}
+
+.themeIconMoon {
+  color: var(--amber);
+}
+
+.themeToggleLabelText {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.themeToggleBtn:hover .themeToggleLabelText {
+  color: var(--text);
+}
+
+.navThemeToggleItem {
+  display: flex;
+  align-items: center;
+}
+
+.headerMobileControls {
+  display: none;
+}
+
+.headerThemeToggleMobile {
+  display: none;
+}
+
+.headerThemeToggleDesktop {
+  display: inline-flex;
+}
+
 .resourceGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -978,10 +1216,26 @@ img {
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   }
 
-  /* ---- header: hamburger nav takes over from tablet width down ---- */
+  /* ---- header: mobile controls & hamburger take over from tablet width down ---- */
+  .headerMobileControls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    z-index: 60;
+  }
+
+  .headerThemeToggleMobile {
+    display: inline-flex;
+  }
+
+  .headerThemeToggleDesktop {
+    display: none;
+  }
+
   .hamburger {
     display: flex;
-    margin-left: auto;
+    margin-left: 0;
   }
 
   .navMenu {
@@ -1733,6 +1987,11 @@ img {
   justify-content: center;
   padding: 20px;
   z-index: 1000;
+}
+
+:root[data-theme="light"] .modalOverlay,
+html.light .modalOverlay {
+  background: rgba(15, 23, 42, 0.45);
 }
 
 .modalCard {

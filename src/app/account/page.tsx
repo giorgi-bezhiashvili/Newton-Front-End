@@ -133,6 +133,9 @@ export default function AccountPage() {
               >
                 ანგარიშის წაშლა
               </button>
+              <Link href="/forgot-password" className="cardLink">
+                პაროლის შეცვლა ან ანგარიშის აღდგენა
+              </Link>
             </div>
           </div>
 
