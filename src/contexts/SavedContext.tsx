@@ -3,28 +3,29 @@
 import { createContext, useContext, useState, useCallback, useEffect, type ReactNode } from "react";
 import { useAuth } from "./AuthContext";
 import { getWithAuth, postWithAuth, deleteWithAuth } from "../api";
-import type { FormulaData, ProjectData, QuizData } from "../types";
+import type { FormulaData, LessonData, ProjectData, QuizData } from "../types";
 
-export type SavedItemType = "formula" | "project" | "quiz";
+export type SavedItemType = "formula" | "project" | "quiz" | "lesson";
 
 interface SavedResponse {
   formulas: FormulaData[];
   projects: ProjectData[];
   quizzes: QuizData[];
+  lessons?: LessonData[];
 }
 
 interface SavedContextValue {
-  savedData: SavedResponse;
+  savedData: Required<SavedResponse>;
   isLoading: boolean;
   isSaved: (itemType: SavedItemType, itemId: string) => boolean;
   toggleSaved: (itemType: SavedItemType, itemId: string) => Promise<void>;
   refetchSaved: () => Promise<void>;
 }
 
-const emptyData: SavedResponse = { formulas: [], projects: [], quizzes: [] };
+const emptyData: Required<SavedResponse> = { formulas: [], projects: [], quizzes: [], lessons: [] };
 
 function emptyIds(): Record<SavedItemType, Set<string>> {
-  return { formula: new Set(), project: new Set(), quiz: new Set() };
+  return { formula: new Set(), project: new Set(), quiz: new Set(), lesson: new Set() };
 }
 
 const SavedContext = createContext<SavedContextValue | undefined>(undefined);
@@ -32,7 +33,7 @@ const SavedContext = createContext<SavedContextValue | undefined>(undefined);
 export function SavedProvider({ children }: { children: ReactNode }) {
   const { auth, logout } = useAuth();
   const [savedIds, setSavedIds] = useState<Record<SavedItemType, Set<string>>>(emptyIds);
-  const [savedData, setSavedData] = useState<SavedResponse>(emptyData);
+  const [savedData, setSavedData] = useState<Required<SavedResponse>>(emptyData);
   const [isLoading, setIsLoading] = useState(false);
 
   const refetchSaved = useCallback(async () => {
@@ -44,11 +45,13 @@ export function SavedProvider({ children }: { children: ReactNode }) {
     setIsLoading(true);
     try {
       const data = await getWithAuth<SavedResponse>("saved");
-      setSavedData(data);
+      const lessons = data.lessons ?? [];
+      setSavedData({ ...data, lessons });
       setSavedIds({
         formula: new Set(data.formulas.map((f) => f._id)),
         project: new Set(data.projects.map((p) => p._id)),
         quiz: new Set(data.quizzes.map((q) => q._id)),
+        lesson: new Set(lessons.map((l) => l._id)),
       });
     } catch (err) {
       const message = err instanceof Error ? err.message : "";

@@ -5,6 +5,7 @@ import Link from "next/link";
 import Header from "../../components/header";
 import Footer from "../../components/footer";
 import { FormulaCard } from "../../components/FormulaCard";
+import { LessonCard } from "../../components/LessonCard";
 import { QuizCard } from "../../components/QuizCard";
 import { ProjectCard } from "../../components/ProjectCard";
 import { RevealOnScroll } from "../../components/RevealOnScroll";
@@ -12,10 +13,11 @@ import { useAuth } from "../../contexts/AuthContext";
 import { useSaved } from "../../contexts/SavedContext";
 import type { QuizData } from "../../types";
 
-type TabKey = "all" | "formula" | "quiz" | "project";
+type TabKey = "all" | "lesson" | "formula" | "quiz" | "project";
 
 const TABS: { key: TabKey; label: string }[] = [
   { key: "all", label: "ყველა" },
+  { key: "lesson", label: "გაკვეთილები" },
   { key: "formula", label: "ფორმულები" },
   { key: "quiz", label: "ქვიზები" },
   { key: "project", label: "რესურსები" },
@@ -80,6 +82,17 @@ export default function SavedPage() {
     );
   }, [savedData.quizzes, searchLower, tab]);
 
+  const filteredLessons = useMemo(() => {
+    if (tab !== "all" && tab !== "lesson") return [];
+    if (!searchLower) return savedData.lessons;
+    return savedData.lessons.filter(
+      (l) =>
+        l.topic.toLowerCase().includes(searchLower) ||
+        l.grade.toString().includes(searchLower) ||
+        l.description.toLowerCase().includes(searchLower)
+    );
+  }, [savedData.lessons, searchLower, tab]);
+
   const filteredProjects = useMemo(() => {
     if (tab !== "all" && tab !== "project") return [];
     if (!searchLower) return savedData.projects;
@@ -93,7 +106,10 @@ export default function SavedPage() {
   }, [savedData.projects, searchLower, tab]);
 
   const totalResults =
-    filteredFormulas.length + filteredQuizzes.length + filteredProjects.length;
+    filteredLessons.length +
+    filteredFormulas.length +
+    filteredQuizzes.length +
+    filteredProjects.length;
 
   return (
     <>
@@ -158,6 +174,11 @@ export default function SavedPage() {
                 </div>
               ) : (
                 <div className="cardsContainer">
+                  {filteredLessons.map((card) => (
+                    <RevealOnScroll key={`lesson-${card._id}`}>
+                      <LessonCard card={card} onChanged={refetchSaved} />
+                    </RevealOnScroll>
+                  ))}
                   {filteredFormulas.map((card) => (
                     <RevealOnScroll key={`formula-${card._id}`}>
                       <FormulaCard card={card} onChanged={refetchSaved} />

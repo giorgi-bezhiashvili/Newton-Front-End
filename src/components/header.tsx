@@ -53,6 +53,9 @@ function Header() {
             <Link href="/">მთავარი</Link>
           </li>
           <li>
+            <Link href="/lessons">გაკვეთილები</Link>
+          </li>
+          <li>
             <Link href="/formulas">ფორმულები</Link>
           </li>
           <li>

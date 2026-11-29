@@ -114,6 +114,14 @@ export default function Middle() {
         <div className="resource-nav-div" id="start-learning">
           <h2>დაიწყე სწავლა</h2>
           <div className="resourceGrid">
+            <Link href="/lessons" className="resourceCard">
+              <h3>გაკვეთილები</h3>
+              <p>
+                მარტივად ახსნილი ფიზიკის გაკვეთილები, კლასების მიხედვით დაჯგუფებული.
+              </p>
+              <span className="resourceLink">იხილეთ გაკვეთილები ➜</span>
+            </Link>
+
             <Link href="/formulas" className="resourceCard">
               <h3>ფორმულები</h3>
               <p>

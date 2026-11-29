@@ -28,3 +28,12 @@ export interface ProjectData {
   url?: string;
   urlName?: string;
 }
+
+export interface LessonData {
+  _id: string;
+  topic: string;
+  description: string;
+  grade: number;
+  url?: string;
+  urlName?: string;
+}
