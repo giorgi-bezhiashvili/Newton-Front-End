@@ -29,6 +29,15 @@ export interface ProjectData {
   urlName?: string;
 }
 
+export type LessonBlockType = "text" | "image" | "video";
+
+export interface LessonBlock {
+  type: LessonBlockType;
+  content?: string;
+  url?: string;
+  caption?: string;
+}
+
 export interface LessonData {
   _id: string;
   topic: string;
@@ -36,4 +45,5 @@ export interface LessonData {
   grade: number;
   url?: string;
   urlName?: string;
+  blocks?: LessonBlock[];
 }

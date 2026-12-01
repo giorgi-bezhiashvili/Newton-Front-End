@@ -32,7 +32,12 @@ export default function LessonsPage() {
         searchMatch={(card, searchLower) =>
           card.topic.toLowerCase().includes(searchLower) ||
           card.grade.toString().includes(searchLower) ||
-          card.description.toLowerCase().includes(searchLower)
+          card.description.toLowerCase().includes(searchLower) ||
+          (card.blocks?.some(
+            (b) =>
+              b.content?.toLowerCase().includes(searchLower) ||
+              b.caption?.toLowerCase().includes(searchLower)
+          ) ?? false)
         }
       />
     </>

@@ -1,8 +1,8 @@
 /* ==========================================================================
    NEWTON — stylesheet
-   Two registers, one system:
-   - Main site: Warm Dark (charcoal + amber) — DM Serif Display / Nunito
-   - Resource page (.space-page): cold space-lab — Space Grotesk / Inter
+   Unified color system (Warm Dark charcoal + amber / Warm Light alabaster):
+   - Main site: DM Serif Display / Nunito
+   - Resource & inner pages (.space-page): Space Grotesk / Inter + grid backdrop
    ========================================================================== */
 html, body {
   touch-action: pan-x pan-y;
@@ -116,88 +116,11 @@ html.light {
   color-scheme: light;
 }
 
-/* Cold space-lab palette, scoped to the resource page */
+/* Inner/resource pages inherit the unified warm palette from :root / [data-theme]
+   while keeping Space Grotesk / Inter typography */
 .space-page {
-  --bg: #0a0e15;
-  --bg-elevated: #0f1420;
-  --surface: #141b2840;
-  --surface-solid: #141b28;
-  --surface-glass: color-mix(in srgb, #141b28 60%, transparent);
-  --border: #24304240;
-  --border-bright: #2f3f56;
-  --amber: #6fc9ea;
-  --amber-bright: #9adcf3;
-  --amber-dim: #4a8fac;
-  --ember: #8f7fe0;
-  --success: #34d399;
-  --success-bright: #7cf0c2;
-  --incorrect: #ef4b5f;
-  --incorrect-bright: #ff8a97;
-  --text: #e6edf5;
-  --text-dim: #8ea0b5;
-  --text-faint: #56637a;
-  --shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.8);
-  --shadow-lg: 0 30px 70px -24px rgba(0, 0, 0, 0.9);
-  --glow: 0 0 32px -6px color-mix(in srgb, var(--amber) 45%, transparent);
-
   --font-display: "Space Grotesk", sans-serif;
   --font-body: "Inter", "Segoe UI", sans-serif;
-}
-
-/* Explicit Dark space-lab palette */
-:root[data-theme="dark"] .space-page,
-html.dark .space-page {
-  --bg: #0a0e15;
-  --bg-elevated: #0f1420;
-  --surface: #141b2840;
-  --surface-solid: #141b28;
-  --surface-glass: color-mix(in srgb, #141b28 60%, transparent);
-  --border: #24304240;
-  --border-bright: #2f3f56;
-  --amber: #6fc9ea;
-  --amber-bright: #9adcf3;
-  --amber-dim: #4a8fac;
-  --ember: #8f7fe0;
-  --success: #34d399;
-  --success-bright: #7cf0c2;
-  --incorrect: #ef4b5f;
-  --incorrect-bright: #ff8a97;
-  --text: #e6edf5;
-  --text-dim: #8ea0b5;
-  --text-faint: #56637a;
-  --shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.8);
-  --shadow-lg: 0 30px 70px -24px rgba(0, 0, 0, 0.9);
-  --glow: 0 0 32px -6px color-mix(in srgb, var(--amber) 45%, transparent);
-
-  color-scheme: dark;
-}
-
-/* Cold space-lab Light theme palette */
-:root[data-theme="light"] .space-page,
-html.light .space-page {
-  --bg: #f3f6fa;
-  --bg-elevated: #ffffff;
-  --surface: rgba(15, 23, 42, 0.04);
-  --surface-solid: #ffffff;
-  --surface-glass: color-mix(in srgb, #ffffff 82%, transparent);
-  --border: #d9e2ec;
-  --border-bright: #bccada;
-  --amber: #0284c7;
-  --amber-bright: #0369a1;
-  --amber-dim: #0284c7;
-  --ember: #6366f1;
-  --success: #059669;
-  --success-bright: #047857;
-  --incorrect: #e11d48;
-  --incorrect-bright: #be123c;
-  --text: #0f172a;
-  --text-dim: #475569;
-  --text-faint: #8292a4;
-  --shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 24px 48px -16px rgba(15, 23, 42, 0.12);
-  --glow: 0 0 32px -6px color-mix(in srgb, var(--amber) 22%, transparent);
-
-  color-scheme: light;
 }
 
 /* ==========================================================================
@@ -235,8 +158,8 @@ body {
   position: relative;
   background:
     radial-gradient(ellipse 900px 500px at 15% -10%, color-mix(in srgb, var(--amber) 10%, transparent), transparent 60%),
-    linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 100% 42px,
-    linear-gradient(90deg, var(--border) 1px, transparent 1px) 0 0 / 42px 100%,
+    linear-gradient(color-mix(in srgb, var(--border) 45%, transparent) 1px, transparent 1px) 0 0 / 100% 42px,
+    linear-gradient(90deg, color-mix(in srgb, var(--border) 45%, transparent) 1px, transparent 1px) 0 0 / 42px 100%,
     var(--bg);
   background-attachment: fixed;
   transition: background-color 0.3s ease;
@@ -2828,4 +2751,350 @@ html.light .modalOverlay {
   font-size: 0.82rem;
   color: var(--text-faint);
   text-align: center;
+}
+
+/* ==========================================================================
+   Lesson cards, detail page, and content block editor
+   ========================================================================== */
+
+.lessonCardMainLink {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.lessonCardMainLink h2 {
+  padding-right: 40px;
+}
+
+.lessonMediaBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.lessonMediaBadge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.lessonDetailContainer {
+  max-width: 900px;
+}
+
+.lessonBackLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  margin-bottom: 20px;
+  transition: color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.lessonBackLink:hover {
+  color: var(--amber-bright);
+  transform: translateX(-2px);
+}
+
+.lessonDetailCard {
+  position: relative;
+  background: var(--surface-glass);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 36px 34px;
+  box-shadow: var(--shadow-lg);
+}
+
+.lessonDetailHeader {
+  padding-right: 44px;
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid var(--border);
+}
+
+.lessonDetailMeta {
+  margin-bottom: 14px;
+}
+
+.lessonDetailTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  line-height: 1.25;
+  color: var(--text);
+  margin: 0;
+}
+
+.lessonDetailLead {
+  margin-top: 12px;
+  color: var(--text-dim);
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.lessonDetailBody {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.lessonBlocksList {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.lessonTextBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lessonSectionHeading {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--text);
+  margin-top: 6px;
+  line-height: 1.35;
+}
+
+.lessonSectionSubheading {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--amber-bright);
+  margin-top: 4px;
+  line-height: 1.35;
+}
+
+.lessonParagraph {
+  color: var(--text);
+  font-size: 1.02rem;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.lessonFigure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lessonImageFrame {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.lessonImage {
+  display: block;
+  width: 100%;
+  max-height: 540px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.lessonVideoWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #000;
+}
+
+.lessonVideoWrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.lessonCaption {
+  font-size: 0.88rem;
+  color: var(--text-dim);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.lessonDetailFooter {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lessonTeacherActions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lessonEditForm {
+  margin-top: 0;
+  border: none;
+  padding: 0;
+  background: transparent;
+  backdrop-filter: none;
+}
+
+/* ---- Block Editor ---- */
+
+.blocksEditor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--bg-elevated) 70%, transparent);
+}
+
+.blocksEditorHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.blocksEditorTitle {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.blocksEditorHint {
+  font-size: 0.8rem;
+  color: var(--text-faint);
+}
+
+.blocksEditorList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.blockEditorItem {
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.blockEditorItemHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.blockTypeBadge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--amber-bright);
+}
+
+.blockEditorActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.blockActionBtn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.blockActionBtn:hover:not(:disabled) {
+  border-color: var(--amber);
+  color: var(--amber-bright);
+}
+
+.blockActionBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.blockRemoveBtn:hover:not(:disabled) {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.blockMediaFields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.blockPreviewWrap {
+  margin-top: 4px;
+}
+
+.blockVideoPreview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.blockPreviewImg {
+  max-width: 180px;
+  max-height: 110px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  object-fit: cover;
+}
+
+.blockValidationOk {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #34d399;
+}
+
+.blockValidationError {
+  font-size: 0.8rem;
+  color: #f87171;
+  margin: 0;
+}
+
+.blocksEditorAddRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .lessonDetailCard {
+    padding: 24px 18px;
+  }
 }

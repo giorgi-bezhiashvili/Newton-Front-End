@@ -1,35 +1,27 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import type { LessonData } from "../types";
 import { useAuth } from "../contexts/AuthContext";
 import { patchWithAuth, deleteWithAuth } from "../api";
 import { StarButton } from "./StarButton";
-
-const GRADES = [7, 8, 9, 10, 11, 12];
+import { LessonEditorForm, type LessonFormPayload } from "./LessonEditorForm";
+import { countLessonMedia } from "../utils/lessonMedia";
 
 export function LessonCard({ card, onChanged }: { card: LessonData; onChanged?: () => void }) {
   const { auth, logout } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
-  const [topic, setTopic] = useState(card.topic);
-  const [description, setDescription] = useState(card.description);
-  const [grade, setGrade] = useState(card.grade);
-  const [url, setUrl] = useState(card.url || "");
-  const [urlName, setUrlName] = useState(card.urlName || "");
   const [error, setError] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
 
-  const handleSave = async () => {
+  const { images, videos } = countLessonMedia(card.blocks);
+
+  const handleSave = async (payload: LessonFormPayload) => {
     setError(null);
     setIsSaving(true);
     try {
-      await patchWithAuth(`lessons/${card._id}`, {
-        topic,
-        description,
-        grade,
-        url: url || undefined,
-        urlName: urlName || undefined,
-      });
+      await patchWithAuth(`lessons/${card._id}`, payload);
       setIsEditing(false);
       onChanged?.();
     } catch (err) {
@@ -59,59 +51,39 @@ export function LessonCard({ card, onChanged }: { card: LessonData; onChanged?: 
   if (auth?.role === "teacher" && isEditing) {
     return (
       <div className="card">
-        <form
-          className="addCardForm"
-          onSubmit={(e) => {
-            e.preventDefault();
-            handleSave();
+        <LessonEditorForm
+          initialValues={card}
+          submitLabel="შენახვა"
+          isSubmittingExternal={isSaving}
+          errorExternal={error}
+          onSubmit={handleSave}
+          onCancel={() => {
+            setError(null);
+            setIsEditing(false);
           }}
-        >
-          <input className="searchInput" value={topic} onChange={(e) => setTopic(e.target.value)} required />
-          <textarea
-            className="searchInput addCardTextarea"
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            required
-          />
-          <div className="addCardRow">
-            <select className="searchInput" value={grade} onChange={(e) => setGrade(Number(e.target.value))}>
-              {GRADES.map((g) => (
-                <option key={g} value={g}>{g}-ე კლასი</option>
-              ))}
-            </select>
-          </div>
-          <div className="addCardRow">
-            <input className="searchInput" placeholder="ბმული" value={url} onChange={(e) => setUrl(e.target.value)} />
-            <input className="searchInput" placeholder="ბმულის სახელი" value={urlName} onChange={(e) => setUrlName(e.target.value)} />
-          </div>
-          {error && <p className="authError">{error}</p>}
-          <div className="addCardRow">
-            <button type="submit" className="authSubmitBtn" disabled={isSaving}>
-              {isSaving ? "იტვირთება..." : "შენახვა"}
-            </button>
-            <button type="button" className="addCardToggle" onClick={() => setIsEditing(false)}>
-              გაუქმება
-            </button>
-          </div>
-        </form>
+        />
       </div>
     );
   }
 
   return (
-    <div className="card">
+    <div className="card lessonCard">
       <StarButton itemType="lesson" itemId={card._id} />
-      <div>
+      <Link href={`/lessons/${card._id}`} className="lessonCardMainLink">
         <h2>{card.topic}</h2>
         <p className="projectDescription">{card.description}</p>
-      </div>
+        {(images > 0 || videos > 0) && (
+          <div className="lessonMediaBadges">
+            {images > 0 && <span className="lessonMediaBadge">📷 {images} ფოტო</span>}
+            {videos > 0 && <span className="lessonMediaBadge">▶ {videos} ვიდეო</span>}
+          </div>
+        )}
+      </Link>
       <div className="cardFooter">
         <span className="gradeTag">{card.grade}-ე კლასი</span>
-        {card.url && (
-          <a href={card.url} className="cardLink" target="_blank" rel="noreferrer">
-            {card.urlName || "იხილეთ მეტი"}
-          </a>
-        )}
+        <Link href={`/lessons/${card._id}`} className="cardLink">
+          გახსნა
+        </Link>
       </div>
       {auth?.role === "teacher" && (
         <>
