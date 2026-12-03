@@ -42,6 +42,7 @@ function SavedQuizCard({
       onChanged={onChanged}
       onNext={() => {}}
       onAnswered={() => {}}
+      onRetry={() => {}}
       timerEnabled={timerEnabled}
       onTimerEnabledChange={setTimerEnabled}
     />

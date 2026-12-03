@@ -238,6 +238,10 @@ export function QuizRunner() {
     setBestSessionStreak(0);
   };
 
+  const handleRetry = useCallback(() => {
+    setSessionStreak(0);
+  }, []);
+
   const handleChanged = () => {
     fetchQuizzes();
   };
@@ -378,6 +382,7 @@ export function QuizRunner() {
                   onNext={handleNext}
                   onSkip={handleSkip}
                   onAnswered={handleAnswered}
+                  onRetry={handleRetry}
                   timerEnabled={timerEnabled}
                   onTimerEnabledChange={setTimerEnabled}
                 />

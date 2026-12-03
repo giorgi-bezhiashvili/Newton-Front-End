@@ -15,6 +15,7 @@ export function QuizCard({
   onNext,
   onSkip,
   onAnswered,
+  onRetry,
   timerEnabled,
   onTimerEnabledChange,
 }: {
@@ -23,6 +24,7 @@ export function QuizCard({
   onNext: (correct: boolean) => void;
   onSkip?: () => void;
   onAnswered: (correct: boolean) => void;
+  onRetry: () => void;
   timerEnabled: boolean;
   onTimerEnabledChange: (enabled: boolean) => void;
 }) {
@@ -103,6 +105,7 @@ export function QuizCard({
   };
 
   const handleRetry = () => {
+    onRetry();
     setSelected(null);
     setTextAnswer("");
     setSubmitted(false);
